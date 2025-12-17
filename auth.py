@@ -22,17 +22,17 @@ except (ValueError, TypeError):
     ACCESS_TOKEN_EXPIRE_MINUTES = 30 
 
 def hash_password(password: str):
-    """Hashes a plain text password."""
+   
     return pwd_context.hash(password)
 
 def verify_password(password: str, hashed: str):
-    """Verifies a plain text password against a hashed one."""
+    
     return pwd_context.verify(password, hashed)
 
 
 
 def create_access_token(data: dict):
-    """Creates a new JWT access token."""
+    
     to_encode = data.copy()
     expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode.update({"exp": expire})
